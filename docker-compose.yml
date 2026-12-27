@@ -1,18 +1,31 @@
 services:
   nginx-pulse:
-    build: .
-    image: nginx-pulse:local
+    image: ${NGINXPULSE_IMAGE:-ghcr.io/wlgh01/nginxpulse:latest}
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8090:8090"
+      - "127.0.0.1:${NGINXPULSE_PORT:-8090}:8090"
     environment:
       TZ: Asia/Shanghai
       LISTEN_ADDR: ":8090"
       DATA_DIR: /app/data
       NGINX_DIR: /app/data/nginx
-      MOCK_MODE: "true"
+      MOCK_MODE: "false"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      NGINX_LOG_PATHS: /var/log/nginx/pulse_access.log
     volumes:
-      - demo-data:/app/data
+      - pulse-data:/app/data
+      - type: bind
+        source: ${NGINX_LOG_DIR:-/var/log/nginx}
+        target: /var/log/nginx
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/api/auth/status"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
 
 volumes:
-  demo-data:
+  pulse-data:
