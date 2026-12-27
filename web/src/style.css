@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f5f6fa;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f1f3f8;
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(0, 0, 0, 0.16);
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #636b7e;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #0b0e15;
+    --bg-surface: #131822;
+    --bg-elevated: #1b2230;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.16);
+    --text-primary: #fafafa;
+    --text-secondary: #c3cada;
+    --text-muted: #959fb3;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .overflow-x-auto > table th {
+    white-space: nowrap;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  select option {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid rgba(99, 102, 241, 0.55);
+    outline-offset: 1px;
+  }
+}
+
+.mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 5px rgb(15 23 42 / 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-hover);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(128, 128, 128, 0.08) 25%, rgba(128, 128, 128, 0.16) 50%, rgba(128, 128, 128, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+/* Light panels need darker foregrounds for status labels and action icons. */
+:root:not(.dark) {
+  .text-emerald-400, .text-emerald-300 { color: #047857; }
+  .text-rose-400, .text-rose-300 { color: #be123c; }
+  .text-amber-400, .text-amber-300 { color: #92400e; }
+  .text-indigo-400, .text-indigo-300 { color: #4338ca; }
+  .text-violet-400 { color: #6d28d9; }
+  .text-cyan-400 { color: #0e7490; }
+  .text-blue-400 { color: #1d4ed8; }
+  .text-zinc-400 { color: #52525b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  body:has(.mobile-drawer) { overflow: hidden; }
+}

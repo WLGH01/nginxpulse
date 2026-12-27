@@ -1,0 +1,18 @@
+services:
+  nginx-pulse:
+    build: .
+    image: nginx-pulse:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      TZ: Asia/Shanghai
+      LISTEN_ADDR: ":8090"
+      DATA_DIR: /app/data
+      NGINX_DIR: /app/data/nginx
+      MOCK_MODE: "true"
+    volumes:
+      - demo-data:/app/data
+
+volumes:
+  demo-data:

@@ -1,0 +1,25 @@
+[Unit]
+Description=NginxPulse Real-Time Nginx Log Analytics & Reverse Proxy Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nginx-pulse
+Environment=TZ=Asia/Shanghai
+Environment=GOMEMLIMIT=80MiB
+Environment=GOGC=75
+ExecStart=/opt/nginx-pulse/nginx-pulse \
+  --listen 127.0.0.1:8090 \
+  --data-dir /opt/nginx-pulse/data \
+  --nginx-dir /etc/nginx/pulse \
+  --geoip /opt/nginx-pulse/data/ip2region.xdb \
+  --log-paths /var/log/nginx/pulse_access.log \
+  --cookie-secure
+Restart=always
+RestartSec=3
+MemoryMax=128M
+MemoryHigh=96M
+
+[Install]
+WantedBy=multi-user.target
